@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MicReg — Gizlilik Politikası (KVKK)</title>
+  <style>
+    :root {
+      --bg: #0a1128;
+      --card: #111b3a;
+      --text: #e6ecf8;
+      --muted: #a6b4d0;
+      --accent: #437bce;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    main {
+      max-width: 860px;
+      margin: 40px auto;
+      padding: 0 20px 64px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px;
+    }
+    h1 { margin-top: 0; font-size: 1.9rem; }
+    h2 {
+      margin-top: 28px;
+      font-size: 1.2rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    p, li { color: var(--muted); }
+    strong, code { color: var(--text); }
+    code {
+      background: rgba(67, 123, 206, 0.18);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(67, 123, 206, 0.22);
+      border: 1px solid rgba(67, 123, 206, 0.45);
+      color: #cfe0ff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="card">
+      <span class="badge">KVKK Bilgilendirme Metni</span>
+      <h1>MicReg Gizlilik Politikası</h1>
+      <p><strong>Bot ID:</strong> <code>1585397304796909570</code> · <strong>Veri Sorumlusu / Geliştirici:</strong> Arda Akdağ · <strong>Son Güncelleme:</strong> 27 Aralık 2026</p>
+
+      <h2>1. Kapsam ve Amaç</h2>
+      <p><strong>MicReg</strong> (MicupMicReg), Micup sunucuları için karşılama, kayıtsız rol atama, onaylı üye kayıt akışı, takma ad güncelleme, kayıt geçmişi tutma ve etkileşimli ayar paneli sunan bir bottur. Bu politika, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında işlenen verileri açıklar.</p>
+
+      <h2>2. Hangi Veriler Toplanır?</h2>
+      <ul>
+        <li><strong>Sunucu ayarları:</strong> Rol ve kanal ID'leri, komut öneki, takma ad biçimi, minimum yaş, kayıt modu ve sistem/otomatik rol ayarları.</li>
+        <li><strong>Kayıt geçmişi verileri:</strong> Sunucu ID'si, işlemi yapan ve kayıt edilen kullanıcının ID'si/kullanıcı adı, girilen isim, yaş, cinsiyet, rol ID'si/adı, takma ad, işlem durumu (başarılı/başarısız), hata mesajı ve tarih/saat.</li>
+        <li><strong>Mesaj içeriği:</strong> Yalnızca önekli komutları (<code>.k</code>, <code>.kayıt</code>, <code>.ayarlar</code> vb.) algılamak için geçici olarak okunur. Komut dışındaki mesajlar işlenmez ve içerikleri kaydedilmez.</li>
+        <li><strong>Üye, rol ve kanal bilgileri:</strong> Toplu üye listesi çekilmez. Yetkili, kayıt edilecek üye ve botun kendi bilgisi ID ile; rol/kanal listeleri ayar paneli seçimleri için; yeni üye bilgisi ise karşılama ve kayıtsız rol ataması için kullanılır.</li>
+        <li><strong>Ses verisi:</strong> Kullanılmaz, dinlenmez ve saklanmaz.</li>
+      </ul>
+
+      <h2>3. İşleme Amaçları ve Hukuki Dayanak</h2>
+      <p>Veriler yalnızca kayıt sisteminin çalışması, sunucu moderasyon/log şeffaflığı ve hataların ayıklanması amacıyla işlenir. Veriler satılmaz, reklam amacıyla kullanılmaz ve sunucular arası kullanıcı takibi yapılmaz.</p>
+
+      <h2>4. Saklama Süreleri</h2>
+      <ul>
+        <li><strong>Onay bekleyen geçici kayıtlar:</strong> Yalnızca bellekte tutulur; onay, iptal veya süre aşımında silinir.</li>
+        <li><strong>Sunucu ayarları ve kayıt geçmişi:</strong> Yerel <code>SQLite</code> veritabanında, sunucu botu kullandığı sürece veya silme talebi gelene kadar saklanır. Üçüncü taraflarla paylaşılmaz; kayıt geçmişi sunucu log kanalına ve <code>.kayıtgeçmişi</code> komutuna yansıtılır.</li>
+      </ul>
+
+      <h2>5. KVKK Hakları ve Silme Talebi (En Geç 30 Gün)</h2>
+      <p>Kullanıcılar ve sunucu yöneticileri; verilerinin işlenip işlenmediğini öğrenme, düzeltme isteme ve silme/yok etme talep etme haklarına sahiptir. Silme talepleri KVKK uyarınca en geç <strong>30 gün içinde</strong> yerine getirilir.</p>
+      <p><strong>İletişim / Başvuru:</strong> <a href="https://micup.gg/invite/c9lGYGep" style="color:#8ab4f8;">MicReg Destek Sunucusu</a> üzerinden <code>MicReg</code>, <code>Sunucu ID</code> ve <code>Kullanıcı ID</code> bilgilerini paylaşarak silme talebi iletebilirsiniz.</p>
+    </div>
+  </main>
+</body>
+</html>

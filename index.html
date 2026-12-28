@@ -9,17 +9,17 @@
       --bg: #0a1128;
       --card: #111b3a;
       --text: #e6ecf8;
-      --muted: #a6b4d0;
+      --muted: #b3c0da;
       --accent: #437bce;
-      --border: rgba(255, 255, 255, 0.1);
+      --border: rgba(255, 255, 255, 0.12);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #14224d 0%, var(--bg) 55%);
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.68;
     }
     main {
       max-width: 860px;
@@ -29,48 +29,90 @@
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 32px;
+      border-radius: 16px;
+      padding: 36px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
     }
-    h1 { margin-top: 0; font-size: 1.9rem; }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 1.95rem;
+      letter-spacing: -0.01em;
+    }
+    .meta {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
     h2 {
-      margin-top: 28px;
+      margin-top: 30px;
+      margin-bottom: 12px;
       font-size: 1.2rem;
       border-bottom: 1px solid var(--border);
       padding-bottom: 6px;
     }
     p, li { color: var(--muted); }
+    ul { padding-left: 20px; margin: 8px 0 14px; }
+    li { margin-bottom: 6px; }
     strong, code { color: var(--text); }
     code {
-      background: rgba(67, 123, 206, 0.18);
+      background: rgba(67, 123, 206, 0.2);
+      border: 1px solid rgba(67, 123, 206, 0.32);
       padding: 2px 6px;
       border-radius: 6px;
+      font-size: 0.92em;
     }
     .badge {
       display: inline-block;
       background: rgba(67, 123, 206, 0.22);
-      border: 1px solid rgba(67, 123, 206, 0.45);
-      color: #cfe0ff;
-      padding: 4px 10px;
+      border: 1px solid rgba(67, 123, 206, 0.48);
+      color: #dce9ff;
+      padding: 4px 12px;
       border-radius: 999px;
       font-size: 0.85rem;
+      font-weight: 600;
       margin-bottom: 12px;
     }
-    a { color: #8ab4f8; }
+    .note-box {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-left: 3px solid var(--accent);
+      background: rgba(67, 123, 206, 0.1);
+      border-radius: 0 10px 10px 0;
+    }
+    a {
+      color: #9ec2ff;
+      text-underline-offset: 3px;
+    }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid #9ec2ff;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+    @media (max-width: 600px) {
+      .card { padding: 24px 20px; }
+      h1 { font-size: 1.55rem; }
+    }
   </style>
 </head>
 <body>
   <main>
-    <div class="card">
+    <article class="card">
       <span class="badge">KVKK Bilgilendirme Metni</span>
       <h1>MicReg Gizlilik Politikası</h1>
-      <p><strong>Bot ID:</strong> <code>1585397304796909570</code> · <strong>Veri Sorumlusu / Geliştirici:</strong> Arda Akdağ · <strong>Son Güncelleme:</strong> 28 Aralık 2026</p>
+      <p class="meta">
+        <strong>Bot Adı:</strong> MicReg (MicupMicReg) ·
+        <strong>Bot ID:</strong> <code>1585397304796909570</code>
+      </p>
+      <p class="meta">
+        <strong>Veri Sorumlusu / Geliştirici:</strong> Arda Akdağ ·
+        <strong>Son Güncelleme:</strong> 28 Aralık 2026
+      </p>
 
       <h2>1. Botun Hangi Verileri Topladığı</h2>
       <ul>
-        <li><strong>Sunucu ayarları:</strong> Rol ve kanal ID'leri, komut öneki, takma ad biçimi, minimum yaş, kayıt modu ve sistem/otomatik rol ayarları.</li>
+        <li><strong>Sunucu ayarları:</strong> Rol ve kanal ID'leri, isteğe bağlı özel komut öneki (varsayılan olarak slash <code>/</code> komutları kullanılır), takma ad biçimi, minimum yaş, kayıt modu ve sistem/otomatik rol ayarları.</li>
         <li><strong>Kayıt geçmişi verileri:</strong> Sunucu ID'si, işlemi yapan ve kayıt edilen kullanıcının ID'si/kullanıcı adı, girilen isim, yaş, cinsiyet, rol ID'si/adı, takma ad, işlem durumu (başarılı/başarısız), hata mesajı ve tarih/saat.</li>
-        <li><strong>Mesaj içeriği:</strong> Yalnızca önekli komutları (<code>.k</code>, <code>.kayıt</code>, <code>.ayarlar</code> vb.) algılamak için geçici olarak okunur. Komut dışındaki mesajlar işlenmez ve ham mesaj metni veritabanına yazılmaz.</li>
+        <li><strong>Mesaj içeriği:</strong> Varsayılan olarak okunmaz ve kaydedilmez; bot <code>/yardım</code> ve <code>/ayarlar</code> gibi slash (<code>/</code>) komutlarıyla çalışır. Yalnızca sunucu yöneticisi özel bir önek tanımladığında, seçilen önekle yapılan komutları algılamak için anlık olarak kontrol edilir; komut dışındaki mesajlar işlenmez ve ham mesaj metni veritabanına yazılmaz.</li>
         <li><strong>Üye, rol ve kanal bilgileri:</strong> Toplu üye listesi çekilmez. Yalnızca komutu kullanan yetkili, kayıt edilecek üye ve botun kendi bilgisi ID ile; rol/kanal listeleri ayar paneli seçimleri için; yeni üye bilgisi ise karşılama ve kayıtsız rol ataması için alınır.</li>
         <li><strong>Ses verisi:</strong> Kullanılmaz. Bot ses kanallarına katılmaz, ses durumunu dinlemez ve ses verisi saklamaz.</li>
       </ul>
@@ -79,9 +121,11 @@
       <ul>
         <li>Yeni üyelere hoş geldin mesajı göndermek ve kayıtsız rolünü atamak,</li>
         <li>Yetkililerin onay akışıyla üye kayıt işlemini gerçekleştirmek ve takma adları güncellemek,</li>
-        <li>Sunucu ayarlarını ve kayıt geçmişini (<code>.kayıtgeçmişi</code> / log kanalı) şeffaf biçimde tutmak ve olası hataları ayıklamak.</li>
+        <li>Sunucu ayarlarını ve kayıt geçmişini (sunucu log kanalı ve kayıt geçmişi görünümü) şeffaf biçimde tutmak ve olası hataları ayıklamak.</li>
       </ul>
-      <p>Toplanan veriler <strong>satılmaz</strong>, üçüncü taraflarla <strong>paylaşılmaz</strong>, reklam amacıyla kullanılmaz ve sunucular arası kullanıcı takibi yapılmaz.</p>
+      <div class="note-box">
+        <p style="margin:0;">Toplanan veriler <strong>satılmaz</strong>, üçüncü taraflarla <strong>paylaşılmaz</strong>, reklam amacıyla kullanılmaz ve sunucular arası kullanıcı takibi yapılmaz.</p>
+      </div>
 
       <h2>3. Verilerin Ne Kadar Süre Saklandığı</h2>
       <ul>
@@ -90,9 +134,9 @@
       </ul>
 
       <h2>4. Silme Talebi Nasıl İletilir? (En Geç 30 Gün)</h2>
-      <p>6698 sayılı KVKK kapsamında kullanıcılar ve sunucu yöneticileri; verilerinin işlenip işlenmediğini öğrenme, düzeltme isteme ve silme/yok etme talep etme haklarına sahiptir.</p>
-      <p><strong>Başvuru Adımı:</strong> <a href="https://micup.gg/invite/c9lGYGep">MicReg Destek Sunucusu</a> üzerinden <code>MicReg</code>, <code>Sunucu ID</code> ve <code>Kullanıcı ID</code> bilgilerinizi ileterek silme talebi oluşturabilirsiniz. Talepler KVKK'daki süreye uygun olarak en geç <strong>30 gün içinde</strong> yerine getirilir ve ilgili kayıtlar yerel <code>SQLite</code> veritabanından kalıcı olarak silinir.</p>
-    </div>
+      <p>6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında kullanıcılar ve sunucu yöneticileri; verilerinin işlenip işlenmediğini öğrenme, düzeltme isteme ve silme/yok etme talep etme haklarına sahiptir.</p>
+      <p><strong>Başvuru Adımı:</strong> <a href="https://micup.gg/invite/c9lGYGep" target="_blank" rel="noopener noreferrer">MicReg Destek Sunucusu</a> üzerinden <code>MicReg</code>, <code>Sunucu ID</code> ve <code>Kullanıcı ID</code> bilgilerinizi ileterek silme talebi oluşturabilirsiniz. Talepler KVKK'daki süreye uygun olarak en geç <strong>30 gün içinde</strong> yerine getirilir ve ilgili kayıtlar yerel <code>SQLite</code> veritabanından kalıcı olarak silinir.</p>
+    </article>
   </main>
 </body>
 </html>
